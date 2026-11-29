@@ -18,6 +18,8 @@ Rodar `install.sh` ou `config.sh` de novo é seguro: os dois atualizam o que já
 |---|---|---|
 | `cron.wrap_response` | `false` | Mensagens de agendamento chegam no Telegram só com o conteúdo, sem o cabeçalho "Cronjob Response: …" e o rodapé "To stop or manage this job…". Vale para todos os agendamentos do Hermes. |
 | `skills.disabled` | `[google-workspace]` | A agenda passa pelo MCP `notion` (ver [CONNECTIONS.md](CONNECTIONS.md)). A skill embutida `google-workspace` pegava os pedidos de agenda e pedia um arquivo `client_secret` do Google Cloud. |
+| `cron.failure_repeat_alert_hours` | `8760` | Com o Mac dormindo, o agendamento acorda sem rede e falha. O padrão (6 h) repetia o ⚠️ no Telegram; assim cada erro avisa uma vez. As falhas continuam em `hermes cron incidents`. |
+| `pmset -c sleep` (macOS) | `0` | Na tomada o Mac não dorme sozinho e os agendamentos rodam com rede. Na bateria ou com a tampa fechada ele ainda dorme, e o lembrete daquele horário não sai. Pede `sudo` só se ainda não estiver aplicado. |
 | Agendamento "Check-in de estudos 19h" | `0 19 * * 1-5`, fuso `America/Sao_Paulo`, skill `study-insights`, entrega `telegram`, `--catch-up off` | Check-in nos dias úteis: prova urgente primeiro (pedindo prioridade), até 3 revisões com o motivo e a pergunta "o que você estudou hoje?". Com o Mac desligado às 19h, o dia é pulado, para não chegar atrasado. |
 | Agendamento "Compromissos do dia" | `0 7,12,18 * * *`, fuso `America/Sao_Paulo`, entrega `telegram`, `--catch-up off` | Às 7h, 12h e 18h, os eventos que faltam no dia, lidos do Google Calendar pelo MCP `notion` (somente leitura). Sem evento restante, o agente responde `[SILENT]` e nada chega. |
 

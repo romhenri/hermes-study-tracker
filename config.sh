@@ -8,6 +8,17 @@ command -v hermes >/dev/null || { echo "hermes não está no PATH (rode o instal
 hermes config set cron.wrap_response false >/dev/null
 echo "cron.wrap_response = false"
 
+# Falha de conexão com o Mac dormindo vira o mesmo aviso várias vezes: cada erro avisa uma vez
+# e fica quieto por um ano (o run continua registrado em hermes cron incidents).
+hermes config set cron.failure_repeat_alert_hours 8760 >/dev/null
+echo "cron.failure_repeat_alert_hours = 8760"
+
+# Mac na tomada não dorme sozinho, para os agendamentos acharem rede. Na bateria segue dormindo.
+if [ "$(uname)" = Darwin ] && [ "$(pmset -g custom | awk '/AC Power/{a=1} a && $1=="sleep"{print $2; exit}')" != 0 ]; then
+    sudo pmset -c sleep 0
+fi
+echo "pmset -c sleep = 0"
+
 # Agenda: o Google Calendar entra pelas tools notion-calendar-* do MCP notion. A skill embutida
 # google-workspace pede um client_secret do Google Cloud e roubava os pedidos de agenda.
 hermes config set skills.disabled '["google-workspace"]' --force >/dev/null
