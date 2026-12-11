@@ -36,7 +36,7 @@ O foco é **assunto e exercícios**: registre o que foi estudado e o desempenho.
 
 O script ignora acento e maiúsculas, e acha um subassunto só pelo nome ("MRUV" acha "Cinemática/MRUV").
 
-- Disciplina não cadastrada: o script recusa. Use a skill `study-setup` antes de registrar.
+- Disciplina não cadastrada: o script recusa. Use a skill `study-setup` antes de registrar. Se só existir um cadastro demo/teste, não o use como substituto automático: confirme que contém dados reais antes de escrever, pois sem essa distinção as métricas de demonstração passam por progresso do usuário.
 - Nome ambíguo: o script lista as opções. Pergunte qual.
 - Aviso "não estava na ementa": pergunte se era um assunto novo ou outro nome para um existente; se for o segundo caso, avise que o registro ficou num assunto novo e ajuste a nota com o usuário.
 - Disciplina não dita: se só uma disciplina tem esse assunto (`$S map`), use-a; senão, pergunte.

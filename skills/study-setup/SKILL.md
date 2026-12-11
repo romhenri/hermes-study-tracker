@@ -15,7 +15,9 @@ Cada disciplina vira uma nota `Disciplinas/<Nome>.md` no vault do Obsidian do us
 S="python3 ~/.hermes/study-tracker/scripts/study.py"
 ```
 
-**SIGAA.** Quando as ferramentas `sigaa_*` do MCP `sigaa` estiverem disponíveis, elas são a fonte de disciplinas, planos de curso e datas: busque lá primeiro e use o usuário para confirmar e completar. Sem o MCP, ou se ele responder erro de login (peça para o usuário rodar `sigaa init` no terminal), pergunte tudo ao usuário. As ferramentas `sigaa_*` aqui são só de leitura.
+**SIGAA.** Quando as ferramentas `sigaa_*` do MCP `sigaa` estiverem disponíveis, busque disciplinas, planos e datas por elas antes de perguntar ao usuário. Use somente operações de leitura e sincronização neste fluxo; não presuma que todas as ferramentas disponíveis sejam de leitura. Se houver falha de autenticação, diferencie-a de problemas de rede e da versão instalada; para atualização do MCP, siga `hermes-agent` em vez de solicitar novas credenciais automaticamente. Nunca peça senha no chat.
+
+**Dados reais e demonstração.** Não substitua silenciosamente uma disciplina ausente por um cadastro com rótulo demo/teste. Identifique a natureza do cadastro e obtenha confirmação antes de gravar estudos reais nele.
 
 ## Passos
 
@@ -28,7 +30,8 @@ S="python3 ~/.hermes/study-tracker/scripts/study.py"
    - Sem SIGAA, ou plano vazio: peça a ementa ao usuário. Se ele não tiver, crie a nota vazia com `$S setup "Cálculo I"`; os assuntos entram depois pela `to-topics`.
 3. **Provas.** Grave uma prova por vez em `Datas/Provas.md`:
    `$S exam "Cálculo I" 2026-12-02 --name P1 --topics "Limites,Derivadas"`
-   - Com SIGAA: para cada turma, junte as `evaluations` do `sigaa_get_course_plan(class_code)` com os itens `avaliacao` de `sigaa_list_deadlines(class_code)`. Fique com as datas futuras; converta `DD/MM/AAAA` para `AAAA-MM-DD` e use a descrição como `--name`. Reposição e exame final só entram se o usuário quiser. Professores deixam datas velhas ou conflitantes no plano (avaliação de outro semestre, tabela e cronograma divergindo): aponte cada conflito e pergunte qual data vale. Mostre a lista por disciplina, marcando os "a confirmar", e grave depois do ok.
+   - Com SIGAA: sincronize a base antes de um levantamento completo; consulte as turmas, os planos ao vivo, os prazos e os avisos relevantes. Reconcilie `evaluations`, `schedule`, deadlines e o texto integral dos avisos; não use apenas os títulos. Inclua hoje e as datas futuras, com ano explícito. Para o procedimento de auditoria e os critérios de precedência, siga `references/exam-mapping.md`.
+   - Separe provas regulares, trabalhos/apresentações, reposições e exames finais. No mapa, reposições/finais são condicionais e não significam que o aluno deve realizá-las. Cadastre essas categorias somente quando o usuário quiser; mostre conflitos e itens "a confirmar" antes da importação. Um pedido de mapear não autoriza criar eventos na agenda nem importar datas incertas.
    - Sem SIGAA: pergunte as datas.
    - Pergunte quais assuntos caem em cada prova. Sem `--topics`, a prova cobre a ementa inteira; um assunto pai cobre seus subassuntos. Repetir o comando com o mesmo `--name` atualiza a prova (data adiada, assuntos novos).
 4. **Ponto de partida.** Pergunte o que ele já tinha estudado antes de usar o tracker e marque: `$S status "Cálculo I" "Limites" done` (`doing` para o que está em andamento).
