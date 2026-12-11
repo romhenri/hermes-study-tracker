@@ -8,10 +8,19 @@ command -v hermes >/dev/null || { echo "hermes não está no PATH (rode o instal
 hermes config set cron.wrap_response false >/dev/null
 echo "cron.wrap_response = false"
 
-# Falha de conexão com o Mac dormindo vira o mesmo aviso várias vezes: cada erro avisa uma vez
-# e fica quieto por um ano (o run continua registrado em hermes cron incidents).
-hermes config set cron.failure_repeat_alert_hours 8760 >/dev/null
-echo "cron.failure_repeat_alert_hours = 8760"
+# Conversa no Telegram sem mensagens de sistema: mensagem nova durante uma resposta entra na
+# mesma resposta (steer) em vez de interromper, sem aviso de "Interrupting" nem "⏳ Working".
+hermes config set display.busy_input_mode steer >/dev/null
+hermes config set display.busy_steer_ack_enabled false >/dev/null
+hermes config set display.long_running_notifications off >/dev/null
+env=$HOME/.hermes/.env
+grep -q '^HERMES_GATEWAY_BUSY_ACK_ENABLED=' "$env" 2>/dev/null || echo 'HERMES_GATEWAY_BUSY_ACK_ENABLED=false' >> "$env"
+echo "display: busy_input_mode = steer, busy acks e long_running_notifications desligados"
+
+# Falha de agendamento (Mac dormindo, provedor fora) nunca vira mensagem no Telegram: o aviso
+# "⚠️ Cron ... failed" é suprimido e o run continua registrado em hermes cron incidents.
+hermes config set display.suppress_warning_notifications true >/dev/null
+echo "display.suppress_warning_notifications = true"
 
 # Mac na tomada não dorme sozinho, para os agendamentos acharem rede. Na bateria segue dormindo.
 if [ "$(uname)" = Darwin ] && [ "$(pmset -g custom | awk '/AC Power/{a=1} a && $1=="sleep"{print $2; exit}')" != 0 ]; then
